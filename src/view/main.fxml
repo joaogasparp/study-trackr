@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.MainController">
+   <top>
+      <VBox spacing="10.0">
+         <padding>
+            <Insets bottom="10.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+         <!-- Título da Aplicação -->
+         <Label text="📚 StudyTrackr" textFill="#2c3e50">
+            <font>
+               <Font name="System Bold" size="24.0" />
+            </font>
+         </Label>
+         
+         <!-- Menu de Navegação -->
+         <HBox spacing="10.0">
+            <Button fx:id="btnDisciplinas" mnemonicParsing="false" onAction="#mostrarDisciplinas" text="Disciplinas" />
+            <Button fx:id="btnSessoes" mnemonicParsing="false" onAction="#mostrarSessoes" text="Sessões de Estudo" />
+            <Button fx:id="btnTarefas" mnemonicParsing="false" onAction="#mostrarTarefas" text="Tarefas" />
+            <Button fx:id="btnEstatisticas" mnemonicParsing="false" onAction="#mostrarEstatisticas" text="Estatísticas" />
+         </HBox>
+      </VBox>
+   </top>
+   
+   <center>
+      <!-- Área principal que será trocada conforme a navegação -->
+      <StackPane fx:id="areaConteudo">
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="10.0" />
+         </padding>
+         
+         <!-- Tela Inicial -->
+         <VBox fx:id="telaInicial" spacing="20.0">
+            <Label text="Bem-vindo ao StudyTrackr!" textFill="#34495e">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Label>
+            <Label text="Organize seus estudos, acompanhe seu progresso e alcance seus objetivos acadêmicos." textFill="#7f8c8d" wrapText="true" />
+            
+            <HBox spacing="15.0">
+               <VBox spacing="10.0" style="-fx-background-color: #ecf0f1; -fx-padding: 15; -fx-background-radius: 5;">
+                  <Label text="📖 Disciplinas" textFill="#2c3e50">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="lblTotalDisciplinas" text="0 disciplinas cadastradas" textFill="#7f8c8d" />
+               </VBox>
+               
+               <VBox spacing="10.0" style="-fx-background-color: #ecf0f1; -fx-padding: 15; -fx-background-radius: 5;">
+                  <Label text="⏱️ Estudo Hoje" textFill="#2c3e50">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="lblHorasHoje" text="0h 0min estudadas hoje" textFill="#7f8c8d" />
+               </VBox>
+               
+               <VBox spacing="10.0" style="-fx-background-color: #ecf0f1; -fx-padding: 15; -fx-background-radius: 5;">
+                  <Label text="✅ Tarefas" textFill="#2c3e50">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="lblTarefasPendentes" text="0 tarefas pendentes" textFill="#7f8c8d" />
+               </VBox>
+            </HBox>
+         </VBox>
+         
+         <!-- Tela de Disciplinas -->
+         <VBox fx:id="telaDisciplinas" spacing="15.0" visible="false">
+            <HBox spacing="10.0">
+               <Label text="Gerenciar Disciplinas" textFill="#2c3e50">
+                  <font>
+                     <Font name="System Bold" size="18.0" />
+                  </font>
+               </Label>
+               <Region HBox.hgrow="ALWAYS" />
+               <Button fx:id="btnNovaDisciplina" mnemonicParsing="false" onAction="#novaDisciplina" text="+ Nova Disciplina" />
+            </HBox>
+            
+            <TableView fx:id="tabelaDisciplinas" prefHeight="300.0">
+               <columns>
+                  <TableColumn fx:id="colNomeDisciplina" text="Nome" prefWidth="200.0" />
+                  <TableColumn fx:id="colCorDisciplina" text="Cor" prefWidth="100.0" />
+                  <TableColumn fx:id="colHorasDisciplina" text="Horas Estudadas" prefWidth="150.0" />
+                  <TableColumn fx:id="colAcoesDisciplina" text="Ações" prefWidth="100.0" />
+               </columns>
+            </TableView>
+         </VBox>
+         
+         <!-- Tela de Sessões -->
+         <VBox fx:id="telaSessoes" spacing="15.0" visible="false">
+            <HBox spacing="10.0">
+               <Label text="Sessões de Estudo" textFill="#2c3e50">
+                  <font>
+                     <Font name="System Bold" size="18.0" />
+                  </font>
+               </Label>
+               <Region HBox.hgrow="ALWAYS" />
+               <Button fx:id="btnNovaSessao" mnemonicParsing="false" onAction="#novaSessao" text="+ Nova Sessão" />
+            </HBox>
+            
+            <ListView fx:id="listaSessoes" prefHeight="350.0" />
+         </VBox>
+         
+         <!-- Tela de Tarefas -->
+         <VBox fx:id="telaTarefas" spacing="15.0" visible="false">
+            <HBox spacing="10.0">
+               <Label text="Minhas Tarefas" textFill="#2c3e50">
+                  <font>
+                     <Font name="System Bold" size="18.0" />
+                  </font>
+               </Label>
+               <Region HBox.hgrow="ALWAYS" />
+               <Button fx:id="btnNovaTarefa" mnemonicParsing="false" onAction="#novaTarefa" text="+ Nova Tarefa" />
+            </HBox>
+            
+            <HBox spacing="10.0">
+               <Label text="Filtrar por:" />
+               <ComboBox fx:id="comboFiltroDisciplina" promptText="Todas as disciplinas" />
+               <CheckBox fx:id="checkMostrarConcluidas" text="Mostrar concluídas" />
+            </HBox>
+            
+            <ListView fx:id="listaTarefas" prefHeight="300.0" />
+         </VBox>
+         
+         <!-- Tela de Estatísticas -->
+         <VBox fx:id="telaEstatisticas" spacing="15.0" visible="false">
+            <Label text="Estatísticas de Estudo" textFill="#2c3e50">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Label>
+            
+            <HBox spacing="20.0">
+               <VBox spacing="10.0">
+                  <Label text="📊 Resumo Semanal" textFill="#34495e">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="lblTotalHorasSemana" text="Total: 0h 0min esta semana" />
+                  <Label fx:id="lblMediaDiaria" text="Média diária: 0h 0min" />
+               </VBox>
+               
+               <VBox spacing="10.0">
+                  <Label text="🏆 Disciplina Mais Estudada" textFill="#34495e">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="lblDisciplinaTop" text="Nenhuma disciplina ainda" />
+               </VBox>
+            </HBox>
+            
+            <VBox spacing="10.0">
+               <Label text="Horas por Disciplina (Esta Semana)" textFill="#34495e">
+                  <font>
+                     <Font name="System Bold" size="14.0" />
+                  </font>
+               </Label>
+               <ListView fx:id="listaEstatisticasDisciplinas" prefHeight="200.0" />
+            </VBox>
+         </VBox>
+      </StackPane>
+   </center>
+   
+   <bottom>
+      <HBox alignment="CENTER_RIGHT" spacing="10.0">
+         <padding>
+            <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
+         </padding>
+         <Label fx:id="lblStatus" text="Pronto" textFill="#7f8c8d" />
+      </HBox>
+   </bottom>
+</BorderPane>

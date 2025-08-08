@@ -1,0 +1,10 @@
+Introdução Aos Sistemas Digitais|#3498db||0.0
+Fundamentos de Programação|#e74c3c||0.0
+Álgebra Linear e Geometria Analítica - A|#2ecc71||0.0
+Cálculo I - C|#f39c12||0.0
+Introdução à Engenharia de Computadores e Informática|#9b59b6||0.0
+Matemática Discreta|#1abc9c||0.0
+Laboratório de Sistemas Digitais|#e67e22||0.0
+Programação Orientada a Objetos|#34495e||0.0
+Cálculo II - C|#95a5a6||0.0
+Laboratórios de Sistemas e Serviços|#8e44ad||0.0
